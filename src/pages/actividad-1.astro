@@ -1,0 +1,106 @@
+---
+// Página propia para la Actividad 1 de Tutoría (versión escrita a mano).
+// Para cambiar el escaneo, reemplaza el PDF en
+// public/evidencias/identidad-profesional/actividad-1-libreta.pdf
+// y las imágenes en public/libreta/ (pagina-1.jpg, pagina-2.jpg).
+import '../styles/global.css';
+import { sitio } from '../data/sitio';
+import { withBase } from '../lib/evidencias';
+
+const pdf = withBase('/evidencias/identidad-profesional/actividad-1-libreta.pdf');
+const paginas = [
+  { src: withBase('/libreta/pagina-1.jpg'), alt: 'Página 1: análisis del contexto e inicio de la tabla de identidad institucional y profesional' },
+  { src: withBase('/libreta/pagina-2.jpg'), alt: 'Página 2: resto de los conceptos, frase de pertenencia y reflexión' },
+];
+const volver = withBase('/#identidad-profesional');
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Actividad 1 · Mi libreta · {sitio.nombre}</title>
+  <meta name="description" content={`Actividad 1 de Tutoría escrita a mano por ${sitio.nombre}.`} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet" />
+  <style>
+    .lib-top{position:sticky;top:0;z-index:5;background:rgba(248,245,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .lib-top .in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .lib-wrap{max-width:980px;margin:0 auto;padding:36px 20px 60px;display:flex;flex-direction:column;gap:28px}
+    .lib-head{display:flex;flex-direction:column;gap:10px}
+    .lib-tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .lib-tabs button[aria-pressed="true"]{background:var(--accent);color:#fff}
+    .hoja{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+    .hoja img{width:100%;height:auto;border-radius:10px;cursor:zoom-in}
+    .hoja figcaption{margin-top:10px;font-size:.88rem;color:var(--muted);text-align:center}
+    .hojas{display:grid;gap:24px}
+    .hojas.lado{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+    .zoom{position:fixed;inset:0;background:rgba(30,22,50,.85);display:none;overflow:auto;z-index:20;padding:20px;cursor:zoom-out}
+    .zoom.show{display:block}
+    .zoom img{max-width:none;width:min(1600px,200%);margin:0 auto}
+    .temas{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+    .temas li{margin:0;background:var(--lilac);color:var(--accent-ink);font-weight:600;font-size:.88rem;padding:5px 12px;border-radius:999px}
+  </style>
+</head>
+<body>
+  <div class="lib-top">
+    <div class="in">
+      <a class="btn sm ghost" href={volver}>← Volver al portafolio</a>
+      <div class="row">
+        <a class="btn sm soft" href={pdf} target="_blank" rel="noopener">Abrir PDF</a>
+        <a class="btn sm" href={pdf} download="Actividad-1-Tutoria-Evelin-Monroy.pdf">Descargar PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="lib-wrap">
+    <div class="lib-head">
+      <span class="eyebrow">Tutoría 501 · Actividad 1 · 2 de diciembre de 2026</span>
+      <h2>Mi libreta: identidad profesional, ética y participación</h2>
+      <p class="lead">Esta es la actividad escrita a mano en mi cuaderno. Toca una página para verla en grande.</p>
+      <ul class="temas">
+        <li>Análisis del contexto</li><li>Identidad institucional y profesional</li><li>Frase de pertenencia</li><li>Reflexión</li>
+      </ul>
+    </div>
+
+    <div class="lib-tabs" role="group" aria-label="Forma de ver las páginas">
+      <button class="btn sm soft" type="button" data-vista="" aria-pressed="true">Una debajo de otra</button>
+      <button class="btn sm soft" type="button" data-vista="lado" aria-pressed="false">Lado a lado</button>
+    </div>
+
+    <div class="hojas" id="hojas">
+      {paginas.map((p, i) => (
+        <figure class="hoja">
+          <img src={p.src} alt={p.alt} loading={i === 0 ? 'eager' : 'lazy'} width="1650" height="2200" />
+          <figcaption>Página {i + 1} de {paginas.length}</figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="row" style="justify-content:center">
+      <a class="btn ghost" href={volver}>← Volver al portafolio</a>
+      <a class="btn" href={pdf} download="Actividad-1-Tutoria-Evelin-Monroy.pdf">Descargar PDF</a>
+    </div>
+  </div>
+
+  <div class="zoom" id="zoom" role="dialog" aria-label="Página ampliada"><img id="zoomImg" alt="" /></div>
+
+  <script>
+    const hojas = document.getElementById('hojas')!;
+    document.querySelectorAll<HTMLButtonElement>('[data-vista]').forEach((b) => {
+      b.addEventListener('click', () => {
+        hojas.className = 'hojas ' + (b.dataset.vista ?? '');
+        document.querySelectorAll('[data-vista]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      });
+    });
+    const zoom = document.getElementById('zoom')!;
+    const zoomImg = document.getElementById('zoomImg') as HTMLImageElement;
+    hojas.querySelectorAll('img').forEach((img) => {
+      img.addEventListener('click', () => { zoomImg.src = img.src; zoomImg.alt = img.alt; zoom.classList.add('show'); });
+    });
+    zoom.addEventListener('click', () => zoom.classList.remove('show'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zoom.classList.remove('show'); });
+  </script>
+</body>
+</html>
