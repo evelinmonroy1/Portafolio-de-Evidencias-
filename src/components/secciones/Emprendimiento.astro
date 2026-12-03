@@ -1,0 +1,54 @@
+---
+import Icon from '../Icon.astro';
+import Evidencias from '../Evidencias.astro';
+import { withBase } from '../../lib/evidencias';
+
+const modelo = [
+  ['Clientes', 'Estudiantes y docentes del TESSFP y de escuelas cercanas; personas que trabajan en la zona.'],
+  ['Propuesta de valor', 'Café y alimentos a precio de estudiante, sin filas gracias a los pedidos en línea, y un lugar para estudiar.'],
+  ['Solución tecnológica', 'Página web de pedidos (menú, pago o apartado, aviso cuando está listo), tarjeta de lealtad digital y control de inventario y ventas.'],
+  ['Canales', 'Página web y código QR en el local, redes sociales y promociones en eventos del tecnológico.'],
+  ['Ingresos', 'Bebidas, pan y snacks; paquetes de desayuno; venta de café en grano local.'],
+  ['Costos principales', 'Renta, cafetera y equipo, insumos, sueldos, internet y hospedaje de la página.'],
+  ['Aliados', 'Productores de café de la región, panaderías locales y la comunidad estudiantil.'],
+];
+---
+<section class="block" id="emprendimiento">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="ico"><Icon name="briefcase" /></span>10 · Tema</span>
+      <h2>Emprendimiento: Café Raíces</h2>
+      <div class="lead"><p>Tutoría 501 · Actividad 2 (2 de diciembre de 2026). Una cafetería cerca del TESSFP donde pides y pagas desde el celular, con café de productores de la región y un espacio para estudiar.</p></div>
+      <div class="row">
+        <a class="btn" href={withBase('/evidencias/emprendimiento/actividad-2-cafeteria.pdf')} target="_blank" rel="noopener">Ver la propuesta en PDF</a>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card tint-blush"><h3>El problema</h3><div><p>Entre clases hay poco tiempo, las filas son largas y cerca de la escuela faltan lugares cómodos para estudiar y comer algo a buen precio.</p></div></div>
+      <div class="card tint-sky"><h3>La solución</h3><div><p>Pedidos y pagos desde el celular: la bebida está lista cuando llegas. Además, mesas con internet para estudiar.</p></div></div>
+      <div class="card tint-mint"><h3>Valor social</h3><div><p>Compra a productores y panaderías locales, empleo de medio tiempo para estudiantes y un espacio seguro para la comunidad.</p></div></div>
+    </div>
+
+    <h3 class="subhead">Modelo de negocio</h3>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Elemento</th><th>Descripción</th></tr></thead>
+        <tbody>{modelo.map(([e, d]) => <tr><td><b>{e}</b></td><td>{d}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    <div class="grid g2">
+      <div class="card tint-butter"><h3>Números iniciales (estimados)</h3><div><ul><li>Ticket promedio: $40 MXN</li><li>Meta: 70 clientes al día, 22 días al mes</li><li>Ingreso esperado: <b>$61,600 MXN al mes</b></li><li>Primer paso: un mes de prueba en eventos escolares para medir la demanda real</li></ul></div></div>
+      <div class="card tint-lilac"><h3>Mi aporte como ingeniera en informática</h3><div><p>Desarrollar la plataforma: menú en línea, base de datos de pedidos y clientes, tarjeta de lealtad y reportes de ventas para decidir qué comprar y cuándo. Así se gasta menos, se desperdicia menos y se atiende más rápido.</p></div></div>
+    </div>
+
+    <h3 class="subhead">Mi elevator pitch (20 segundos)</h3>
+    <div class="quote"><p>“¿Cuántas veces has llegado tarde a clase por hacer fila para un café? En <b>Café Raíces</b> pides y pagas desde tu celular, y tu bebida está lista cuando llegas. Usamos café de productores de la región y pan de panaderías locales, así que cada compra apoya a nuestra comunidad. Queremos abrir junto al TESSFP: ¿te sumas?”</p><span class="who">Gancho → problema → solución → diferencia → invitación</span></div>
+
+    <h3 class="subhead">Reflexión individual</h3>
+    <div class="quote"><p>Esta actividad me enseñó que una buena idea no basta si no se puede explicar en pocos segundos. Al preparar el pitch tuve que decidir qué es lo más importante de mi cafetería y quitar todo lo demás. También descubrí que mi carrera puede aportar mucho a un negocio que, a primera vista, no parece tecnológico: un sistema de pedidos e inventario puede reducir filas, gastos y desperdicio. Elegí una cafetería porque es un negocio que conozco como cliente y que puede apoyar a productores de mi región. Me gustaría seguir desarrollando la idea, empezar con una prueba pequeña en eventos escolares y usar lo que aprenda para mejorar mi forma de presentar proyectos.</p><span class="who">Mi aprendizaje de la actividad</span></div>
+
+    <Evidencias seccion="emprendimiento" />
+  </div>
+</section>
