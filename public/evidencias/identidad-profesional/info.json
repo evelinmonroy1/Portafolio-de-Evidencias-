@@ -1,0 +1,12 @@
+{
+  "actividad-1-libreta.pdf": {
+    "titulo": "Actividad 1: versión en mi libreta",
+    "descripcion": "Escaneo de la actividad escrita a mano: análisis, conceptos, frase y reflexión.",
+    "orden": 1
+  },
+  "actividad-1-identidad-profesional.pdf": {
+    "titulo": "Actividad 1: versión digital completa",
+    "descripcion": "Análisis del contexto, tabla de conceptos, frase de pertenencia, reflexión y referencias.",
+    "orden": 2
+  }
+}
