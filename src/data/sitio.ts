@@ -28,5 +28,6 @@ export const secciones: Record<string, string> = {
   'plan-de-carrera': 'Plan de carrera',
   cv: 'Mi CV personal',
   proyectos: 'Mis proyectos',
+  'identidad-profesional': 'Identidad profesional',
   reflexion: 'Reflexión final',
 };
