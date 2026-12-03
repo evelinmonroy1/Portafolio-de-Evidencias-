@@ -1,0 +1,72 @@
+---
+import Icon from '../Icon.astro';
+import Evidencias from '../Evidencias.astro';
+import { withBase } from '../../lib/evidencias';
+
+// Etapa 2: conceptos con su definición y aplicación.
+const conceptos = [
+  ['Identidad institucional', 'Valores, historia, misión y símbolos (nombre, logo, colores) que distinguen a una institución y con los que su comunidad se reconoce.', 'Conocer la misión del TESSFP y que los símbolos se definan con participación de la comunidad.', 'Respetar la identidad de la empresa en el software que desarrollo: manual de marca, interfaces y documentación.'],
+  ['Identidad profesional', 'Forma en que me reconozco como profesionista: lo que sé hacer, los valores con que trabajo y el papel que cumplo en la sociedad.', 'Asumirme desde ahora como futura ingeniera y cuidar la calidad de mis proyectos y prácticas.', 'Presentarme como desarrolladora responsable, que se actualiza y resuelve problemas reales con tecnología.'],
+  ['Sentido de pertenencia', 'Sentirme parte valorada de un grupo, lo que me motiva a cuidarlo y a participar en él.', 'Participar en eventos, cuidar las instalaciones y defender lo que me identifica por medio del diálogo.', 'Comprometerme con mi equipo de trabajo y con los objetivos del proyecto, no solo con mi tarea.'],
+  ['Ética profesional', 'Principios que guían mis decisiones al ejercer mi profesión, poniendo el bien común por encima del beneficio personal.', 'No copiar trabajos, citar fuentes y ser honesta en evaluaciones y en el uso de datos.', 'Proteger los datos personales, no desarrollar software dañino y seguir códigos como el de la ACM.'],
+  ['Comunicación asertiva', 'Expresar lo que pienso y necesito de forma clara y respetuosa, sin agredir ni quedarme callada.', 'Presentar inconformidades con argumentos y por escrito, y escuchar la postura de las autoridades.', 'Explicar avances, riesgos y limitaciones técnicas a clientes y jefes de forma clara.'],
+  ['Participación responsable', 'Involucrarme en las decisiones de mi comunidad de manera informada, propositiva y respetando los derechos de los demás.', 'Votar en consultas, formar parte de comités y presentar propuestas en lugar de solo quejas.', 'Aportar ideas en reuniones, asumir tareas y cumplir los compromisos acordados.'],
+  ['Protocolo y etiqueta', 'Normas de comportamiento y presentación adecuadas para cada situación formal o social.', 'Comportarme correctamente en ceremonias, reuniones con autoridades y correos institucionales.', 'Cuidar mi imagen en entrevistas, juntas, videollamadas y redes profesionales como LinkedIn.'],
+  ['Gestión de conflictos', 'Capacidad de identificar un desacuerdo y buscar soluciones en las que todas las partes ganen, mediante diálogo y negociación.', 'Promover mesas de diálogo y acuerdos firmados con seguimiento, como en el caso del logotipo.', 'Resolver diferencias en el equipo de desarrollo (prioridades, revisiones de código) con datos y diálogo.'],
+];
+---
+<section class="block" id="identidad-profesional">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="ico"><Icon name="compass" /></span>09 · Tema</span>
+      <h2>Identidad profesional, ética y participación universitaria</h2>
+      <div class="lead"><p>Tutoría 501 · Actividad 1 (2 de diciembre de 2026). A partir del cambio de identidad gráfica en las instituciones de educación superior del Estado de México, analicé cómo mejorar la consulta, el diálogo y la convivencia en mi tecnológico.</p></div>
+      <div class="row">
+        <a class="btn" href={withBase('/actividad-1/')}><Icon name="doc" size={16} />Ver mi libreta (escrita a mano)</a>
+        <a class="btn ghost" href={withBase('/evidencias/identidad-profesional/actividad-1-libreta.pdf')} download="Actividad-1-Tutoria-Evelin-Monroy.pdf">Descargar PDF</a>
+      </div>
+    </div>
+
+    <h3 class="subhead">Etapa 1 · Análisis del contexto</h3>
+    <div class="grid g3">
+      <div class="card tint-sky"><h3>Lo que pasó (hechos)</h3><div><p>La Circular 006/2026 (29 de octubre) ordenó cambiar logotipo y colores de 36 instituciones estatales. La UIEM, en San Felipe del Progreso, inició un paro el 24 de noviembre; el TESJo y la UTVT se sumaron el 30 de noviembre. El 27 de noviembre la UIEM acordó conservar su logo original.</p></div></div>
+      <div class="card tint-blush"><h3>Causas y perspectivas</h3><div><p>Los estudiantes reportan que el cambio se hizo sin consultarlos y suman demandas de laboratorios y transporte. Las autoridades buscan homologar la imagen del sistema. Que los colores tengan fines partidistas es una opinión que no está verificada.</p></div></div>
+      <div class="card tint-mint"><h3>Área de oportunidad</h3><div><p>Consultar a la comunidad antes de decidir sobre los símbolos institucionales, explicar con claridad los objetivos y dar seguimiento público a los acuerdos.</p></div></div>
+    </div>
+
+    <div class="card tint-lilac">
+      <h3>Mi propuesta de mejora: Comité de Identidad y Diálogo</h3>
+      <div>
+        <p>Un comité de estudiantes, docentes y directivos apoyado por una <b>plataforma digital de consulta</b> hecha por estudiantes de Ingeniería Informática:</p>
+        <ol>
+          <li>Publicar cualquier cambio institucional con su justificación antes de aplicarlo.</li>
+          <li>Abrir una consulta en línea con acceso por matrícula, un voto por estudiante y resultados públicos.</li>
+          <li>Registrar los acuerdos con responsable y fecha, visibles para toda la comunidad.</li>
+          <li>Revisar el avance cada mes en una reunión abierta.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 class="subhead">Etapa 2 · Mi identidad institucional y profesional</h3>
+    <div class="tablebox">
+      <table>
+        <thead>
+          <tr><th>Concepto</th><th>Definición</th><th>Aplicación universitaria</th><th>Aplicación profesional</th></tr>
+        </thead>
+        <tbody>
+          {conceptos.map(([c, d, u, p]) => (
+            <tr><td><b>{c}</b></td><td>{d}</td><td>{u}</td><td>{p}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subhead">Etapa 3 · Mi frase de pertenencia</h3>
+    <div class="quote"><p>“Mi identidad no cabe en un logotipo: la construyo cada día con lo que aprendo, lo que propongo y la forma en que represento al TESSFP.”</p><span class="who">Mi compromiso como estudiante y futura profesionista</span></div>
+
+    <h3 class="subhead">Reflexión individual</h3>
+    <div class="quote"><p>Al analizar el conflicto por el cambio de logotipo entendí que la identidad de una institución no se reduce a un diseño: representa la historia y el esfuerzo de quienes la forman. Por eso es comprensible que muchos estudiantes se sintieran ignorados cuando la decisión se tomó sin consultarlos. También aprendí a distinguir los hechos, como la existencia de la circular y los paros, de opiniones que circulan en redes y que no siempre están comprobadas. Como futura ingeniera en informática, creo que mi papel no es solo protestar, sino proponer soluciones; una plataforma de consulta transparente es un ejemplo de cómo la tecnología puede mejorar la convivencia. Me comprometo a participar de forma informada, a expresar mis desacuerdos con respeto y a cuidar el nombre de mi tecnológico con mi desempeño.</p><span class="who">Mi aprendizaje de la actividad</span></div>
+
+    <Evidencias seccion="identidad-profesional" />
+  </div>
+</section>
